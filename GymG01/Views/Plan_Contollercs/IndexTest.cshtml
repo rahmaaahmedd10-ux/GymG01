@@ -14,6 +14,25 @@
 </head>
 <body>
     <h1>@PageTitle</h1>
+    <p>Hello From Razor View</p>
+
+    @if (Age >= 18)
+    {
+        <h2>Adult</h2>
+    }
+    else
+    {
+        <h2>Minor</h2>
+    }
+
+    <ul>
+        @foreach (var num in Numbers)
+        {
+            <li>@num</li>
+        }
+    </ul>
+
+    @*Tag Helpers [ASP]*@
+    <a asp-controller="Home" asp-action="Index">Home Page</a>
 </body>
 </html>
-```[span_0](start_span)[span_0](end_span)
