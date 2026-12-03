@@ -14,14 +14,19 @@ namespace GymG01.Repositories.Classes
             this.dbContext = dbContext;
         }
 
-        public Task<string?> GetAllAsync()
+        public async Task<IEnumerable<Plan>> GetPlansAsync(CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            return await dbContext.Plans.AsNoTracking().ToListAsync(cancellationToken);
         }
 
-        public async Task<IEnumerable<Plan>> GetPlansAsync(CancellationToken ct = default)
+        public async Task<Plan?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            return await dbContext.Plans.AsNoTracking().ToListAsync(ct);
+            return await dbContext.Plans.FindAsync(new object[] { id }, cancellationToken);
+        }
+
+        public async Task<bool> HasActiveMembershipsAsync(int planId, CancellationToken cancellationToken = default)
+        {
+            return await dbContext.Memberships.AnyAsync(m => m.PlanId == planId && m.Status == "Active", cancellationToken);
         }
     }
 }

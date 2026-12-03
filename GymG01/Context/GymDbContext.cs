@@ -6,12 +6,13 @@ namespace GymG01.Context
 {
     public class GymDbContext : DbContext
     {
-        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
-        {
-        }
+        //public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
+        //{
+        //}
 
-        public GymDbContext()
+        public GymDbContext(DbContextOptions<GymDbContext> options):base(options)
         {
+
         }
 
         //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

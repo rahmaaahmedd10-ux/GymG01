@@ -4,8 +4,8 @@ namespace GymG01.Repositories.Interfaces
 {
     public interface IPlanRepository
     {
-        Task<string?> GetAllAsync();
-        Task<IEnumerable<Plan>> GetPlansAsync(CancellationToken ct = default);
+        Task<IEnumerable<Plan>> GetPlansAsync(CancellationToken cancellationToken = default);
+        Task<Plan?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+        Task<bool> HasActiveMembershipsAsync(int planId, CancellationToken cancellationToken = default);
     }
-
 }
