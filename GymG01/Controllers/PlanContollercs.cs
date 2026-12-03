@@ -1,4 +1,5 @@
-﻿using GymG01.Repositories.Interfaces;
+﻿using GymG01.Entities;
+using GymG01.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymG01.Controllers
@@ -6,18 +7,19 @@ namespace GymG01.Controllers
     public class PlanController : Controller
     {
         private readonly IPlanRepository planRepo;
+        private readonly IMemberShipRepository membershipRepo;
 
-        public PlanController(IPlanRepository planRepo)
+        public PlanController(IPlanRepository planRepo, IMemberShipRepository membershipRepo)
         {
             this.planRepo = planRepo;
+            this.membershipRepo = membershipRepo;
         }
 
         public async Task<IActionResult> Index()
         {
             var plans = await planRepo.GetPlansAsync();
-            return View(plans);    //View (Model)
+            return View(plans);
         }
-
 
         #region Edit Actions
 
@@ -26,19 +28,44 @@ namespace GymG01.Controllers
             var plan = await planRepo.GetByIdAsync(id, ct);
             if (plan is null || !plan.IsActive)
             {
-                // Error Message -> Future
                 return RedirectToAction(nameof(Index));
             }
 
-            // You Cannot Update Plan Already Has Active Memberships
-            // Has Memberships or NOT ?
-            if (await planRepo.HasActiveMembershipsAsync(id, ct))
+            var HasMemberships = await membershipRepo
+                .AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
+            if (HasMemberships)
             {
                 TempData["Error"] = "You cannot update a plan that already has active memberships.";
                 return RedirectToAction(nameof(Index));
             }
 
             return View(plan);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(Plan plan, CancellationToken ct)
+        {
+            var planDB = await planRepo.GetByIdAsync(plan.Id, ct);
+            if (planDB is null || !planDB.IsActive)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var HasMemberships = await membershipRepo
+                .AnyAsync(M => M.PlanId == plan.Id && M.EndDate > DateTime.Now, ct);
+            if (HasMemberships)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            planDB.Price = plan.Price;
+            planDB.Description = plan.Description;
+            planDB.DurationDays = plan.DurationDays;
+            planDB.UpdatedAt = DateTime.Now;
+
+            await planRepo.UpdateAsync(ct);
+
+            return RedirectToAction(nameof(Index));
         }
 
         #endregion

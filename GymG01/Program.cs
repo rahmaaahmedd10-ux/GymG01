@@ -20,6 +20,9 @@ namespace GymG01
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

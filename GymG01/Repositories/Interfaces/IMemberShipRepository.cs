@@ -1,11 +1,10 @@
-﻿using GymG01.Contexts.Configurations;
+﻿using GymG01.Entities;
 using System.Linq.Expressions;
 
 namespace GymG01.Repositories.Interfaces
 {
     public interface IMemberShipRepository
     {
-
-        Task<bool> AnyAsync(Expression<Func<Membership , bool>> expression , CancellationToken ct = default);
+        Task<bool> AnyAsync(Expression<Func<MemberShips, bool>> expression, CancellationToken ct = default);
     }
 }

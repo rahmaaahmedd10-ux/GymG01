@@ -1,5 +1,4 @@
 ﻿using GymG01.Context;
-using GymG01.Contexts.Configurations;
 using GymG01.Entities;
 using GymG01.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -16,14 +15,9 @@ namespace GymG01.Repositories.Classes
             this.dbContext = dbContext;
         }
 
-        public async Task<bool> AnyAsync(Expression<Func<MemberShips, bool>> expression, CancellationToken cancellationToken = default)
+        public async Task<bool> AnyAsync(Expression<Func<MemberShips, bool>> expression, CancellationToken ct = default)
         {
-            return await dbContext.Memberships.AnyAsync(expression, cancellationToken);
-        }
-
-        Task<bool> IMemberShipRepository.AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct)
-        {
-            throw new NotImplementedException();
+            return await dbContext.Memberships.AnyAsync(expression, ct);
         }
     }
 }

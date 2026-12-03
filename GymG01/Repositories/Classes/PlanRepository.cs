@@ -26,7 +26,19 @@ namespace GymG01.Repositories.Classes
 
         public async Task<bool> HasActiveMembershipsAsync(int planId, CancellationToken cancellationToken = default)
         {
-            return await dbContext.Memberships.AnyAsync(m => m.PlanId == planId && m.Status == "Active", cancellationToken);
+            return await dbContext.Memberships.AnyAsync(m => m.PlanId == planId && m.EndDate > DateTime.Now, cancellationToken);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await dbContext.SaveChangesAsync(ct);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }
