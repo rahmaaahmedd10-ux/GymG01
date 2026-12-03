@@ -1,5 +1,7 @@
 using GymG01.Context;
 using Microsoft.EntityFrameworkCore;
+using GymG01.Repositories.Classes;
+using GymG01.Repositories.Interfaces;
 
 namespace GymG01
 {
@@ -15,6 +17,8 @@ namespace GymG01
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             var app = builder.Build();
 

@@ -9,6 +9,11 @@ namespace GymG01.Context
         public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
         }
+
+        public GymDbContext()
+        {
+        }
+
         //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         //{
         // optionsBuilder.UseSqlServer("Server=.;Database=GymC48G01;Trusted_Connection=true;TrustServerCertificate=true");

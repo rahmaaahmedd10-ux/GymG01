@@ -1,16 +1,20 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using GymG01.Context;
+﻿using GymG01.Repositories.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GymG01.Controllers
 {
-    public class PlanController(GymDbContext context) : Controller
+    public class PlanController : Controller
     {
-        public IActionResult IndexTest() => View();
+        private readonly IPlanRepository planRepo;
+
+        public PlanController(IPlanRepository planRepo)
+        {
+            this.planRepo = planRepo;
+        }
 
         public async Task<IActionResult> Index()
         {
-            var plans = await context.Plans.ToListAsync();
+            var plans = await planRepo.GetPlansAsync();
             return View(plans);
         }
     }
