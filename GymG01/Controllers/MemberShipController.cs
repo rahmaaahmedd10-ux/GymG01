@@ -8,5 +8,10 @@ namespace GymG01.Controllers
         {
             return View();
         }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
     }
 }

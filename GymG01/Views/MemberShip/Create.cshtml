@@ -1,0 +1,74 @@
+﻿<div class="page-head">
+    <div>
+        <h1 class="page-title">New membership</h1>
+        <p class="page-sub">Put a member on a plan. The end date is calculated from the plan's duration.</p>
+    </div>
+</div>
+
+@{
+    var hasMembers = ViewBag.Members != null;
+    var hasPlans = ViewBag.Plans != null;
+}
+
+@if (!hasMembers || !hasPlans)
+{
+    <div class="callout" style="max-width:860px;margin-bottom:18px">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            @if (!hasMembers)
+            {
+                <span>There are no Members. <a asp-controller="Member" asp-action="Create">Add a new member</a>.</span>
+            }
+            @if (!hasPlans)
+            {
+                <span>There are no active plans. <a asp-controller="Plan" asp-action="Index">Activate a plan</a> first.</span>
+            }
+        </div>
+    </div>
+}
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Membership details</h2>
+        <p class="form-section-hint">Only members without a current membership, and only active plans, are listed.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label for="MemberId">Member</label>
+                <select name="MemberId" id="MemberId" asp-items="ViewBag.Members" class="input-r">
+                    <option value="0">Choose a member</option>
+                    @if (ViewBag.Members == null)
+                    {
+                        <option value="1">Ahmed Mohamed</option>
+                        <option value="2">Sama Amr</option>
+                    }
+                </select>
+                <span class="field-error"></span>
+            </div>
+            <div class="field">
+                <label for="PlanId">Plan</label>
+                <select name="PlanId" id="PlanId" asp-items="ViewBag.Plans" class="input-r">
+                    <option value="0">Choose a plan</option>
+                    @if (ViewBag.Plans == null)
+                    {
+                        <option value="1">Basic plan</option>
+                        <option value="2">Standard plan</option>
+                    }
+                </select>
+                <span class="field-error"></span>
+            </div>
+            <div class="field">
+                <label for="StartDate">Start Date</label>
+                <input name="StartDate" id="StartDate" type="date" class="input-r" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <div class="field-hint">Today or later. A future date makes it "Upcoming".</div>
+                <span class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Create membership</button>
+    </div>
+</form>
