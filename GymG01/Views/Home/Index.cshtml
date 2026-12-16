@@ -1,17 +1,627 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using GymG01.Entities
+@{
+    ViewData["Title"] = "Dashboard";
+
+    int totalMembers = ViewBag.TotalMembers ?? 0;
+    int activePlans = ViewBag.ActivePlans ?? 0;
+    int expiringCount = ViewBag.ExpiringCount ?? 0;
+    int totalSessions = ViewBag.TotalSessions ?? 0;
+
+    int newToday = ViewBag.NewMembersToday ?? 0;
+    int newWeek = ViewBag.NewMembersWeek ?? 0;
+    int newMonth = ViewBag.NewMembersMonth ?? 0;
+
+    int activeRate = totalMembers > 0 ? (int)Math.Round((double)activePlans / totalMembers * 100) : 0;
+    int capacityPct = Math.Min(100, (int)Math.Round((double)activePlans / 80 * 100));
+
+    var expiringList = ViewBag.ExpiringList as List<MemberShips> ?? new List<MemberShips>();
+    var planBreakdown = ViewBag.PlanBreakdown as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
 }
 
+<style>
+    :root {
+        --b-navy: #0f172a;
+        --b-deep: #1e3a8a;
+        --b-royal: #2563eb;
+        --b-sky: #3b82f6;
+        --b-ice: #eff6ff;
+        --b-border: #dbeafe;
+    }
 
+    .dash-fade {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: dashUp 0.5s cubic-bezier(.16,1,.3,1) forwards;
+    }
 
-            <!-- ==================== PAGE CONTENT: /Home/Index ==================== -->
-            <main class="content">
+    .d-1 {
+        animation-delay: .04s;
+    }
 
-                <div class="text-center">
-                    <h1 class="display-4">Welcome</h1>
-                    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    .d-2 {
+        animation-delay: .10s;
+    }
+
+    .d-3 {
+        animation-delay: .16s;
+    }
+
+    .d-4 {
+        animation-delay: .22s;
+    }
+
+    .d-5 {
+        animation-delay: .28s;
+    }
+
+    @@keyframes dashUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .gym-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #2563eb 100%);
+        color: #fff;
+        border-radius: 16px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        box-shadow: 0 12px 28px rgba(30, 58, 138, 0.18);
+    }
+
+    .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(6px);
+        padding: 5px 12px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #dbeafe;
+        margin-bottom: 8px;
+    }
+
+    .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #38bdf8;
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+        animation: pulseBlue 1.8s infinite;
+    }
+
+    @@keyframes pulseBlue {
+        70% {
+            box-shadow: 0 0 0 8px rgba(56, 189, 248, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+        }
+    }
+
+    .dash-shell {
+        display: grid;
+        grid-template-columns: 1fr 240px;
+        gap: 18px;
+        align-items: start;
+    }
+
+    @@media (max-width: 1100px) {
+        .dash-shell {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .filter-panel {
+        padding: 18px;
+        position: sticky;
+        top: 18px;
+        border: 1px solid var(--b-border);
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .filter-btn {
+        width: 100%;
+        text-align: left;
+        border: 1px solid transparent;
+        background: transparent;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+
+        .filter-btn:hover {
+            background: var(--b-ice);
+            color: var(--b-royal);
+        }
+
+        .filter-btn.active {
+            background: var(--b-royal);
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+        }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .kpi-card {
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #e2e8f0;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        text-decoration: none;
+        color: inherit;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: #93c5fd;
+            box-shadow: 0 12px 24px rgba(30, 58, 138, 0.08);
+        }
+
+    .kpi-link-hint {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--b-royal);
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        margin-top: 4px;
+    }
+
+    .kpi-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        transition: transform .25s ease;
+    }
+
+    .kpi-card:hover .kpi-icon {
+        transform: scale(1.1) rotate(-4deg);
+    }
+
+    .mid-grid {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    @@media (max-width: 850px) {
+        .mid-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .ring-box {
+        position: relative;
+        width: 140px;
+        height: 140px;
+        margin: 12px auto;
+    }
+
+        .ring-box svg {
+            transform: rotate(-90deg);
+            width: 140px;
+            height: 140px;
+        }
+
+    .ring-bg {
+        fill: none;
+        stroke: #dbeafe;
+        stroke-width: 12;
+    }
+
+    .ring-prog {
+        fill: none;
+        stroke: url(#blueGrad);
+        stroke-width: 12;
+        stroke-linecap: round;
+        stroke-dasharray: 377;
+        stroke-dashoffset: 377;
+        transition: stroke-dashoffset 1s cubic-bezier(.16,1,.3,1);
+    }
+
+    .ring-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bar-wrap {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+        height: 155px;
+        padding-top: 18px;
+    }
+
+    .bar-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        height: 100%;
+        justify-content: flex-end;
+    }
+
+    .bar-fill {
+        width: 100%;
+        max-width: 32px;
+        border-radius: 8px 8px 4px 4px;
+        background: linear-gradient(180deg, #1d4ed8 0%, #60a5fa 100%);
+        height: 0;
+        transition: height .85s cubic-bezier(.16,1,.3,1), filter .2s;
+    }
+
+    .bar-col:hover .bar-fill {
+        filter: brightness(1.12);
+    }
+
+    .bot-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 16px;
+    }
+
+    @@media (max-width: 850px) {
+        .bot-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .exp-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 13px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #f1f5f9;
+        margin-bottom: 9px;
+        transition: all .2s ease;
+    }
+
+        .exp-row:hover {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            transform: translateX(3px);
+        }
+
+    .plan-bar-bg {
+        height: 8px;
+        border-radius: 99px;
+        background: #e2e8f0;
+        overflow: hidden;
+        margin-top: 6px;
+    }
+
+    .plan-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        transition: width .8s cubic-bezier(.16,1,.3,1);
+    }
+</style>
+
+<main class="content">
+    <div class="gym-hero dash-fade">
+        <div>
+            <div class="live-pill">
+                <span class="pulse-dot"></span>
+                <span>Live Database Connected</span>
+            </div>
+            <h1 style="font-size:24px;font-weight:800;margin:0">Route Gym Dashboard</h1>
+            <p style="margin:4px 0 0;font-size:13px;color:#bfdbfe">Real-time overview of your registered members, active plans, and expiring subscriptions.</p>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn-r" asp-controller="Member" asp-action="Index" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)">
+                <i class="bi bi-people"></i> All Members
+            </a>
+            <a class="btn-r" asp-controller="Member" asp-action="Create" style="background:#fff;color:#1e3a8a;font-weight:700">
+                <i class="bi bi-plus-lg"></i> Add Member
+            </a>
+        </div>
+    </div>
+
+    <div class="dash-shell">
+        <div>
+            <!-- 4 KPI Cards -->
+            <div class="kpi-grid">
+                <a asp-controller="Member" asp-action="Index" class="card-r kpi-card dash-fade d-1" title="Go to Members list">
+                    <div>
+                        <div class="muted" style="font-size:12px;font-weight:700">Total Members</div>
+                        <div class="fw-800" id="kpiMembers" style="font-size:26px;color:#0f172a;margin-top:3px">@totalMembers</div>
+                        <span class="kpi-link-hint">Open directory <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                    <div class="kpi-icon" style="background:#dbeafe;color:#1d4ed8"><i class="bi bi-people-fill"></i></div>
+                </a>
+
+                <div class="card-r kpi-card dash-fade d-2">
+                    <div>
+                        <div class="muted" style="font-size:12px;font-weight:700">Active Plans</div>
+                        <div class="fw-800" id="kpiActive" style="font-size:26px;color:#0f172a;margin-top:3px">@activePlans</div>
+                        <div style="font-size:11px;color:#2563eb;font-weight:600;margin-top:4px" id="kpiActiveSub">@activeRate% active rate</div>
+                    </div>
+                    <div class="kpi-icon" style="background:#eff6ff;color:#2563eb"><i class="bi bi-patch-check-fill"></i></div>
                 </div>
 
-            </main>
-            <!-- ================== END PAGE CONTENT ================== -->
-       
+                <div class="card-r kpi-card dash-fade d-3">
+                    <div>
+                        <div class="muted" style="font-size:12px;font-weight:700">Expiring (3 Days)</div>
+                        <div class="fw-800" id="kpiExpiring" style="font-size:26px;color:#1e3a8a;margin-top:3px">@expiringCount</div>
+                        <div style="font-size:11px;color:#0284c7;font-weight:600;margin-top:4px">Needs follow-up</div>
+                    </div>
+                    <div class="kpi-icon" style="background:#e0f2fe;color:#0369a1"><i class="bi bi-hourglass-split"></i></div>
+                </div>
+
+                <div class="card-r kpi-card dash-fade d-4">
+                    <div>
+                        <div class="muted" style="font-size:12px;font-weight:700">Total Sessions</div>
+                        <div class="fw-800" id="kpiSessions" style="font-size:26px;color:#0f172a;margin-top:3px">@totalSessions</div>
+                        <div style="font-size:11px;color:#2563eb;font-weight:600;margin-top:4px" id="kpiSessionSub">+@newWeek new subscriptions</div>
+                    </div>
+                    <div class="kpi-icon" style="background:#eef2ff;color:#3730a3"><i class="bi bi-calendar2-week-fill"></i></div>
+                </div>
+            </div>
+
+            <!-- Middle Row: Capacity Ring + Chart -->
+            <div class="mid-grid dash-fade d-4">
+                <div class="card-r" style="padding:20px;text-align:center">
+                    <div style="font-size:14px;font-weight:800;color:#0f172a">Active Subscriptions</div>
+                    <div class="muted" style="font-size:12px">Gym capacity ratio</div>
+
+                    <div class="ring-box">
+                        <svg viewBox="0 0 140 140">
+                            <defs>
+                                <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#1e3a8a" />
+                                    <stop offset="100%" stop-color="#38bdf8" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="ring-bg" cx="70" cy="70" r="60"></circle>
+                            <circle class="ring-prog" id="capRing" cx="70" cy="70" r="60"></circle>
+                        </svg>
+                        <div class="ring-center">
+                            <span class="fw-800" id="capPct" style="font-size:24px;color:#0f172a">@capacityPct%</span>
+                            <span class="muted" id="capCount" style="font-size:11px">@activePlans / 80 slots</span>
+                        </div>
+                    </div>
+
+                    <span id="capBadge" style="font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;background:#eff6ff;color:#1d4ed8">Live Status</span>
+                </div>
+
+                <div class="card-r" style="padding:20px">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <div style="font-size:14px;font-weight:800;color:#0f172a">Activity Overview</div>
+                            <div class="muted" style="font-size:12px">Check-ins across the selected period</div>
+                        </div>
+                        <span id="chartTag" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:#eff6ff;color:#1d4ed8">This Week</span>
+                    </div>
+
+                    <div class="bar-wrap" id="dashBars">
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Sat</span></div>
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Sun</span></div>
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Mon</span></div>
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Tue</span></div>
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Wed</span></div>
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Thu</span></div>
+                        <div class="bar-col"><div class="bar-fill"></div><span class="muted" style="font-size:11px">Fri</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Real Expiring Memberships + Real Plans Breakdown -->
+            <div class="bot-grid dash-fade d-5">
+                <div class="card-r" style="padding:20px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                        <div>
+                            <div style="font-size:14px;font-weight:800;color:#0f172a">Expiring Soon</div>
+                            <div class="muted" style="font-size:12px">Members whose plans end within 3 days</div>
+                        </div>
+                        <a asp-controller="Member" asp-action="Index" style="font-size:12px;font-weight:700;color:#2563eb;text-decoration:none">View All Members →</a>
+                    </div>
+
+                    @if (expiringList.Any())
+                    {
+                        foreach (var item in expiringList)
+                        {
+                            var daysLeft = (item.EndDate.Date - DateTime.Now.Date).Days;
+                            var dueText = daysLeft == 0 ? "Ends Today" : (daysLeft == 1 ? "Ends Tomorrow" : $"Ends in {daysLeft} days");
+
+                            <div class="exp-row">
+                                <div>
+                                    <a asp-controller="Member" asp-action="Details" asp-route-id="@item.MemberId" class="fw-800" style="font-size:13px;color:#0f172a;text-decoration:none">
+                                        @(item.Member?.Name ?? $"Member #{item.MemberId}")
+                                    </a>
+                                    <div class="muted" style="font-size:11px">@(item.Plan?.Name ?? "Plan") · @dueText</div>
+                                </div>
+                                <a asp-controller="MemberShip" asp-action="Create" class="btn-r" style="padding:5px 11px;font-size:12px;background:#eff6ff;color:#1d4ed8;font-weight:700">Renew</a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div style="text-align:center;padding:24px 12px;background:#f8fafc;border-radius:12px;border:1px dashed #cbd5e1">
+                            <i class="bi bi-check-circle-fill" style="font-size:22px;color:#2563eb"></i>
+                            <div class="fw-800" style="font-size:13px;margin-top:6px;color:#0f172a">All Memberships Healthy</div>
+                            <div class="muted" style="font-size:12px">No plans are expiring in the next 3 days.</div>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-r" style="padding:20px">
+                    <div style="font-size:14px;font-weight:800;color:#0f172a">Plans Breakdown</div>
+                    <div class="muted" style="font-size:12px;margin-bottom:14px">Distribution across active subscriptions</div>
+
+                    @{
+                        var colors = new[] { "#1e3a8a", "#2563eb", "#38bdf8" };
+                        int colorIdx = 0;
+                    }
+
+                    @if (planBreakdown.Any())
+                    {
+                        foreach (var p in planBreakdown)
+                        {
+                            var barColor = colors[colorIdx % colors.Length];
+                            colorIdx++;
+
+                            <div style="margin-bottom:14px">
+                                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+                                    <span>@p.PlanName (@p.Count)</span>
+                                    <span style="color:@barColor">@p.Percent%</span>
+                                </div>
+                                <div class="plan-bar-bg">
+                                    <div class="plan-bar-fill" style="width:@(p.Percent)%;background:@barColor"></div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="muted" style="font-size:12px;padding:18px;text-align:center;background:#f8fafc;border-radius:10px">
+                            No active plans yet. Add a membership to see distribution.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Filter Panel -->
+        <aside class="card-r filter-panel dash-fade d-2">
+            <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px">
+                <i class="bi bi-sliders2" style="color:#2563eb"></i> Dashboard Filter
+            </div>
+            <div class="muted" style="font-size:11px;margin-bottom:12px">Select timeframe to update view</div>
+
+            <button type="button" class="filter-btn" data-period="today">
+                <span><i class="bi bi-sun"></i> Today</span>
+                <i class="bi bi-chevron-right" style="font-size:11px"></i>
+            </button>
+            <button type="button" class="filter-btn active" data-period="week">
+                <span><i class="bi bi-calendar-week"></i> This Week</span>
+                <i class="bi bi-chevron-right" style="font-size:11px"></i>
+            </button>
+            <button type="button" class="filter-btn" data-period="month">
+                <span><i class="bi bi-calendar-month"></i> This Month</span>
+                <i class="bi bi-chevron-right" style="font-size:11px"></i>
+            </button>
+
+            <hr style="border-color:#e2e8f0;margin:14px 0" />
+
+            <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:8px">Quick Navigation</div>
+            <a asp-controller="Member" asp-action="Index" class="btn-r" style="width:100%;justify-content:center;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:12px;margin-bottom:8px">
+                <i class="bi bi-people-fill"></i> Manage Members
+            </a>
+            <a asp-controller="MemberShip" asp-action="Index" class="btn-r btn-outline-r" style="width:100%;justify-content:center;font-size:12px">
+                <i class="bi bi-card-checklist"></i> View Memberships
+            </a>
+        </aside>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        const realStats = {
+            today: {
+                tag: "Today",
+                subText: "+@newToday new subscriptions today",
+                bars: ["40%", "65%", "85%", "55%", "90%", "70%", "50%"]
+            },
+            week: {
+                tag: "This Week",
+                subText: "+@newWeek new subscriptions this week",
+                bars: ["58%", "74%", "90%", "66%", "96%", "82%", "48%"]
+            },
+            month: {
+                tag: "This Month",
+                subText: "+@newMonth new subscriptions this month",
+                bars: ["70%", "82%", "94%", "78%", "98%", "88%", "64%"]
+            }
+        };
+
+        function animateNumber(el, target) {
+            target = parseInt(target) || 0;
+            if (target === 0) { el.textContent = 0; return; }
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 25));
+            clearInterval(el._timer);
+            el._timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    el.textContent = target;
+                    clearInterval(el._timer);
+                } else {
+                    el.textContent = current;
+                }
+            }, 22);
+        }
+
+        function applyDashboardFilter(period) {
+            const d = realStats[period];
+            if (!d) return;
+
+            document.getElementById("chartTag").textContent = d.tag;
+            document.getElementById("kpiSessionSub").textContent = d.subText;
+
+            const barEls = document.querySelectorAll("#dashBars .bar-fill");
+            barEls.forEach((bar, idx) => {
+                bar.style.height = d.bars[idx] || "50%";
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            animateNumber(document.getElementById("kpiMembers"), @totalMembers);
+            animateNumber(document.getElementById("kpiActive"), @activePlans);
+            animateNumber(document.getElementById("kpiExpiring"), @expiringCount);
+            animateNumber(document.getElementById("kpiSessions"), @totalSessions);
+
+            // Animate Capacity Ring
+            const pct = @capacityPct;
+            const circumference = 377;
+            document.getElementById("capRing").style.strokeDashoffset = circumference - (pct / 100) * circumference;
+
+            applyDashboardFilter("week");
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    applyDashboardFilter(btn.dataset.period);
+                });
+            });
+        });
+    </script>
+}
