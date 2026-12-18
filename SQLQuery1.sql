@@ -1,0 +1,1 @@
+﻿ALTER TABLE Trainers ADD Specialty NVARCHAR(MAX) NOT NULL DEFAULT '';
