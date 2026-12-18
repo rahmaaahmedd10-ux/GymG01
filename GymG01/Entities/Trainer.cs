@@ -2,7 +2,9 @@
 {
     public class Trainer : GymUser
     {
-        public Specaity specailty {  get; set; }
-        public ICollection<Session> Sessions { get; set; } = default!;
+        internal object specailty;
+
+        public string Specialty { get; set; } = string.Empty;
+        public ICollection<Session> Sessions { get; set; } = new HashSet<Session>();
     }
 }

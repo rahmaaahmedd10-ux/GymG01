@@ -1,0 +1,154 @@
+﻿@model GymG01.Entities.Trainer
+
+@{
+    ViewData["Title"] = "Add Trainer";
+}
+
+<style>
+    .trainer-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 30px 15px;
+    }
+
+    .trainer-card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 520px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .trainer-card-header {
+        background: #0d6efd;
+        color: #ffffff;
+        text-align: center;
+        padding: 20px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .trainer-card-body {
+        padding: 30px;
+    }
+
+    .trainer-group {
+        margin-bottom: 18px;
+    }
+
+        .trainer-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .trainer-group input,
+        .trainer-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+            .trainer-group input:focus,
+            .trainer-group select:focus {
+                outline: none;
+                border-color: #0d6efd;
+            }
+
+    .trainer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .btn-save {
+        background: #0d6efd;
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #6c757d;
+        border-radius: 6px;
+        color: #6c757d;
+        text-decoration: none;
+        font-size: 15px;
+    }
+</style>
+
+<div class="trainer-wrapper">
+    <div class="trainer-card">
+        <div class="trainer-card-header">
+            Add Trainer
+        </div>
+        <div class="trainer-card-body">
+            <form asp-action="Create" method="post">
+
+                <div class="trainer-group">
+                    <label asp-for="Name">Name</label>
+                    <input asp-for="Name" placeholder="Ex: Rahma Ahmed" />
+                    <span asp-validation-for="Name" style="color: red; font-size: 13px;"></span>
+                </div>
+
+                <div class="trainer-group">
+                    <label asp-for="Email">Email</label>
+                    <input asp-for="Email" type="email" placeholder="Ex: rahma@gmail.com" />
+                    <span asp-validation-for="Email" style="color: red; font-size: 13px;"></span>
+                </div>
+
+                <div class="trainer-group">
+                    <label asp-for="Phone">Phone</label>
+                    <input asp-for="Phone" placeholder="Ex: 01xxxxxxxxx" />
+                    <span asp-validation-for="Phone" style="color: red; font-size: 13px;"></span>
+                </div>
+
+                <div class="trainer-group">
+                    <label asp-for="DateOfBirth">Date of Birth</label>
+                    <input asp-for="DateOfBirth" type="date" />
+                    <span asp-validation-for="DateOfBirth" style="color: red; font-size: 13px;"></span>
+                </div>
+
+                <div class="trainer-group">
+                    <label asp-for="Gender">Gender</label>
+                    <select asp-for="Gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <span asp-validation-for="Gender" style="color: red; font-size: 13px;"></span>
+                </div>
+
+                <div class="trainer-group">
+                    <label asp-for="Specialty">Specialty</label>
+                    <select asp-for="Specialty">
+                        <option value="GeneralFitness">GeneralFitness</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Boxing">Boxing</option>
+                        <option value="CrossFit">CrossFit</option>
+                    </select>
+                    <span asp-validation-for="Specialty" style="color: red; font-size: 13px;"></span>
+                </div>
+
+                <div class="trainer-actions">
+                    <button type="submit" class="btn-save">Save</button>
+                    <a asp-action="Index" class="btn-cancel">Cancel</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

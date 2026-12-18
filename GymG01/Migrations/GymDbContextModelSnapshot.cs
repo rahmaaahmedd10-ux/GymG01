@@ -69,7 +69,7 @@ namespace GymG01.Migrations
                             b1.Property<int>("BuildingNumber")
                                 .HasColumnType("int");
 
-                            b1.Property<string>("Country")
+                            b1.Property<string>("City")
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
@@ -237,11 +237,12 @@ namespace GymG01.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Specialty")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<int>("specailty")
-                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -288,7 +289,7 @@ namespace GymG01.Migrations
                             b1.Property<int>("BuildingNumber")
                                 .HasColumnType("int");
 
-                            b1.Property<string>("Country")
+                            b1.Property<string>("City")
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
