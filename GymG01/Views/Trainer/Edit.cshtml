@@ -5,151 +5,198 @@
 }
 
 <style>
-    .trainer-wrapper {
+    .edit-shell {
+        max-width: 920px;
+        margin: 0 auto;
+    }
+
+    .edit-hero {
         display: flex;
-        justify-content: center;
         align-items: center;
-        min-height: 80vh;
-        padding: 30px 15px;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        border-radius: 16px 16px 0 0;
+        background: linear-gradient(135deg, #0f3d75 0%, #1d5fa7 60%, #2563eb 100%);
+        color: #fff;
     }
 
-    .trainer-card {
-        background: #ffffff;
+        .edit-hero h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .edit-hero p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+    .edit-card {
+        background: #fff;
+        border: 1px solid #dbeafe;
+        border-top: none;
+        border-radius: 0 0 16px 16px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(15, 61, 117, 0.08);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 18px;
+    }
+
+    .edit-card .form-label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        color: #0f3d75;
+        margin-bottom: 6px;
+    }
+
+    .edit-card .form-control,
+    .edit-card .form-select {
         width: 100%;
-        max-width: 520px;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
+        box-sizing: border-box;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        padding: 10px 12px;
+        font-size: 14px;
+        background: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .trainer-card-header {
-        background: #ffc107;
-        color: #222;
-        text-align: center;
-        padding: 20px;
-        font-size: 22px;
-        font-weight: bold;
-    }
-
-    .trainer-card-body {
-        padding: 30px;
-    }
-
-    .trainer-group {
-        margin-bottom: 18px;
-    }
-
-        .trainer-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: #333;
+        .edit-card .form-control:focus,
+        .edit-card .form-select:focus {
+            border-color: #1d5fa7;
+            box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.16);
+            outline: none;
         }
 
-        .trainer-group input,
-        .trainer-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
+    .field-error {
+        display: block;
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 4px;
+    }
 
-            .trainer-group input:focus,
-            .trainer-group select:focus {
-                outline: none;
-                border-color: #ffc107;
-            }
-
-    .trainer-actions {
+    .edit-actions {
         display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 25px;
+        align-items: center;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #e2e8f0;
     }
 
-    .btn-save {
-        background: #ffc107;
-        color: #222;
+    .btn-blue-save {
+        background: #1d5fa7;
+        color: #fff;
         border: none;
-        padding: 12px;
-        border-radius: 6px;
-        font-size: 16px;
-        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 22px;
+        font-weight: 700;
+        font-size: 14px;
         cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-cancel {
-        text-align: center;
-        padding: 10px;
-        border: 1px solid #6c757d;
-        border-radius: 6px;
-        color: #6c757d;
+        .btn-blue-save:hover {
+            background: #0f3d75;
+            transform: translateY(-1px);
+        }
+
+    .btn-blue-cancel {
+        background: #eff6ff;
+        color: #0f3d75;
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        font-size: 14px;
         text-decoration: none;
-        font-size: 15px;
+        transition: background 0.2s;
+    }
+
+        .btn-blue-cancel:hover {
+            background: #dbeafe;
+            color: #0f3d75;
+        }
+
+    @@media (max-width: 700px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
     }
 </style>
 
-<div class="trainer-wrapper">
-    <div class="trainer-card">
-        <div class="trainer-card-header">
-            Edit Trainer
+<div class="edit-shell">
+    <div class="edit-hero">
+        <div>
+            <h2>Edit Trainer</h2>
+            <p>Update trainer contact details, gender, and specialty</p>
         </div>
-        <div class="trainer-card-body">
-            <form asp-action="Edit" method="post">
-                <input type="hidden" asp-for="Id" />
+        <a asp-action="Index" class="btn-blue-cancel">Back to List</a>
+    </div>
 
-                <div class="trainer-group">
-                    <label asp-for="Name">Name</label>
-                    <input asp-for="Name" placeholder="Ex: Rahma" />
-                    <span asp-validation-for="Name" style="color: red; font-size: 13px;"></span>
+    <div class="edit-card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="field-error mb-3"></div>
+
+            <div class="form-grid">
+                <div>
+                    <label asp-for="Name" class="form-label">Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Ex: Rahma" />
+                    <span asp-validation-for="Name" class="field-error"></span>
                 </div>
 
-                <div class="trainer-group">
-                    <label asp-for="Email">Email</label>
-                    <input asp-for="Email" type="email" placeholder="Ex: rahma@example.com" />
-                    <span asp-validation-for="Email" style="color: red; font-size: 13px;"></span>
+                <div>
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="Ex: rahma@example.com" />
+                    <span asp-validation-for="Email" class="field-error"></span>
                 </div>
 
-                <div class="trainer-group">
-                    <label asp-for="Phone">Phone</label>
-                    <input asp-for="Phone" placeholder="Ex: 01xxxxxxxxx" />
-                    <span asp-validation-for="Phone" style="color: red; font-size: 13px;"></span>
+                <div>
+                    <label asp-for="Phone" class="form-label">Phone</label>
+                    <input asp-for="Phone" class="form-control" placeholder="Ex: 01xxxxxxxxx" />
+                    <span asp-validation-for="Phone" class="field-error"></span>
                 </div>
 
-                <div class="trainer-group">
-                    <label asp-for="DateOfBirth">Date of Birth</label>
-                    <input asp-for="DateOfBirth" type="date" />
-                    <span asp-validation-for="DateOfBirth" style="color: red; font-size: 13px;"></span>
+                <div>
+                    <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="DateOfBirth" class="field-error"></span>
                 </div>
 
-                <div class="trainer-group">
-                    <label asp-for="Gender">Gender</label>
-                    <select asp-for="Gender">
+                <div>
+                    <label asp-for="Gender" class="form-label">Gender</label>
+                    <select asp-for="Gender" class="form-select">
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
                     </select>
-                    <span asp-validation-for="Gender" style="color: red; font-size: 13px;"></span>
+                    <span asp-validation-for="Gender" class="field-error"></span>
                 </div>
 
-                <div class="trainer-group">
-                    <label asp-for="Specialty">Specialty</label>
-                    <select asp-for="Specialty">
+                <div>
+                    <label asp-for="Specialty" class="form-label">Specialty</label>
+                    <select asp-for="Specialty" class="form-select">
                         <option value="GeneralFitness">GeneralFitness</option>
                         <option value="Yoga">Yoga</option>
                         <option value="Boxing">Boxing</option>
                         <option value="CrossFit">CrossFit</option>
                     </select>
-                    <span asp-validation-for="Specialty" style="color: red; font-size: 13px;"></span>
+                    <span asp-validation-for="Specialty" class="field-error"></span>
                 </div>
+            </div>
 
-                <div class="trainer-actions">
-                    <button type="submit" class="btn-save">Save Changes</button>
-                    <a asp-action="Index" class="btn-cancel">Cancel</a>
-                </div>
-
-            </form>
-        </div>
+            <div class="edit-actions">
+                <button type="submit" class="btn-blue-save">Save Changes</button>
+                <a asp-action="Index" class="btn-blue-cancel">Cancel</a>
+            </div>
+        </form>
     </div>
 </div>

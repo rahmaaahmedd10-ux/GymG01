@@ -1,0 +1,192 @@
+﻿@model GymG01.Entities.Session
+
+@{
+    ViewData["Title"] = "Edit Session";
+}
+
+<style>
+    .edit-shell {
+        max-width: 920px;
+        margin: 0 auto;
+    }
+
+    .edit-hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        border-radius: 16px 16px 0 0;
+        background: linear-gradient(135deg, #0f3d75 0%, #1d5fa7 60%, #2563eb 100%);
+        color: #fff;
+    }
+
+        .edit-hero h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .edit-hero p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+    .edit-card {
+        background: #fff;
+        border: 1px solid #dbeafe;
+        border-top: none;
+        border-radius: 0 0 16px 16px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(15, 61, 117, 0.08);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 18px;
+    }
+
+        .form-grid .full-row {
+            grid-column: 1 / -1;
+        }
+
+    .edit-card .form-label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        color: #0f3d75;
+        margin-bottom: 6px;
+    }
+
+    .edit-card .form-control,
+    .edit-card .form-select {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        padding: 10px 12px;
+        font-size: 14px;
+        background: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .edit-card .form-control:focus,
+        .edit-card .form-select:focus {
+            border-color: #1d5fa7;
+            box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.16);
+            outline: none;
+        }
+
+    .field-error {
+        display: block;
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .edit-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-blue-save {
+        background: #1d5fa7;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 22px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
+    }
+
+        .btn-blue-save:hover {
+            background: #0f3d75;
+            transform: translateY(-1px);
+        }
+
+    .btn-blue-cancel {
+        background: #eff6ff;
+        color: #0f3d75;
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+        .btn-blue-cancel:hover {
+            background: #dbeafe;
+            color: #0f3d75;
+        }
+
+    @@media (max-width: 700px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="edit-shell">
+    <div class="edit-hero">
+        <div>
+            <h2>Edit Session</h2>
+            <p>Update session schedule, trainer assignment, and capacity</p>
+        </div>
+        <a asp-action="Index" class="btn-blue-cancel"><i class="bi bi-arrow-left"></i> Back to list</a>
+    </div>
+
+    <div class="edit-card">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="field-error" style="margin-bottom:16px;"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-grid">
+                <div class="full-row">
+                    <label asp-for="Description" class="form-label"></label>
+                    <input asp-for="Description" class="form-control" />
+                    <span asp-validation-for="Description" class="field-error"></span>
+                </div>
+
+                <div>
+                    <label asp-for="TrainerId" class="form-label">Trainer</label>
+                    <select asp-for="TrainerId" asp-items="ViewBag.Trainers" class="form-select"></select>
+                    <span asp-validation-for="TrainerId" class="field-error"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Capacity" class="form-label"></label>
+                    <input asp-for="Capacity" type="number" class="form-control" />
+                    <span asp-validation-for="Capacity" class="field-error"></span>
+                </div>
+
+                <div>
+                    <label asp-for="StartDate" class="form-label"></label>
+                    <input asp-for="StartDate" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="StartDate" class="field-error"></span>
+                </div>
+
+                <div>
+                    <label asp-for="EndDate" class="form-label"></label>
+                    <input asp-for="EndDate" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="EndDate" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="edit-actions">
+                <button type="submit" class="btn-blue-save">Save changes</button>
+                <a asp-action="Index" class="btn-blue-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

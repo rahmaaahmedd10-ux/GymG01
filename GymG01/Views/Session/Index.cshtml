@@ -1,0 +1,62 @@
+﻿@model IEnumerable<GymG01.Entities.Session>
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Sessions</h1>
+        <p class="page-sub">Manage gym sessions and assigned trainers.</p>
+    </div>
+    <div class="page-actions" style="display:flex; gap:10px; align-items:center;">
+        <form asp-action="Index" method="get" style="display:flex; gap:8px; margin:0;">
+            <input type="text"
+                   name="search"
+                   value="@ViewData["Search"]"
+                   class="form-control"
+                   placeholder="Search session or trainer..." />
+            <button type="submit" class="btn-r"><i class="bi bi-search"></i></button>
+            @if (!string.IsNullOrWhiteSpace(ViewData["Search"]?.ToString()))
+            {
+                <a asp-action="Index" class="btn-r">Clear</a>
+            }
+        </form>
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-plus-lg"></i> New session</a>
+    </div>
+</div>
+
+<div class="card-r" style="padding:16px; overflow-x:auto;">
+    <table class="table table-borderless align-middle mb-0" style="border-collapse:separate; border-spacing:0 10px;">
+        <thead>
+            <tr>
+                <th style="padding:10px 16px;">Description</th>
+                <th style="padding:10px 16px;">Trainer</th>
+                <th style="padding:10px 16px;">Capacity</th>
+                <th style="padding:10px 16px;">Start</th>
+                <th style="padding:10px 16px;">End</th>
+                <th style="padding:10px 16px; text-align:end;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="padding:12px 16px; white-space:nowrap;">@item.Description</td>
+                    <td style="padding:12px 16px; white-space:nowrap;">@item.Trainer?.Name</td>
+                    <td style="padding:12px 16px; white-space:nowrap;">@item.Capacity</td>
+                    <td style="padding:12px 16px; white-space:nowrap;">@item.StartDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td style="padding:12px 16px; white-space:nowrap;">@item.EndDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td style="padding:12px 16px; white-space:nowrap;">
+                        <div style="display:flex; gap:10px; justify-content:flex-end;">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn-r btn-sm-r">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="m-0" data-confirm="Delete @item.Description?">
+                                <button type="submit" class="btn-r btn-soft-danger btn-sm-r">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

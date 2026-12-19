@@ -1,0 +1,51 @@
+﻿@model GymG01.Entities.Session
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">New session</h1>
+    </div>
+    <div class="page-actions">
+        <a class="btn-r" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to list</a>
+    </div>
+</div>
+
+<div class="card-r" style="padding:24px; max-width:600px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom:16px;"></div>
+
+        <div style="margin-bottom:16px;">
+            <label asp-for="Description" class="form-label" style="font-weight:700;"></label>
+            <input asp-for="Description" class="form-control" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <label asp-for="TrainerId" class="form-label" style="font-weight:700;">Trainer</label>
+            <select asp-for="TrainerId" asp-items="ViewBag.Trainers" class="form-control"></select>
+            <span asp-validation-for="TrainerId" class="text-danger"></span>
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <label asp-for="Capacity" class="form-label" style="font-weight:700;"></label>
+            <input asp-for="Capacity" type="number" class="form-control" />
+            <span asp-validation-for="Capacity" class="text-danger"></span>
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <label asp-for="StartDate" class="form-label" style="font-weight:700;"></label>
+            <input asp-for="StartDate" type="datetime-local" class="form-control" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+
+        <div style="margin-bottom:24px;">
+            <label asp-for="EndDate" class="form-label" style="font-weight:700;"></label>
+            <input asp-for="EndDate" type="datetime-local" class="form-control" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-r btn-primary-r">Save</button>
+            <a asp-action="Index" class="btn-r">Cancel</a>
+        </div>
+    </form>
+</div>
