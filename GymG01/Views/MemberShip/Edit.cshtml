@@ -1,0 +1,47 @@
+﻿@model GymG01.Entities.MemberShips
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit membership</h1>
+        <p class="page-sub">Update the start and end dates for this membership.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn-r" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to list</a>
+    </div>
+</div>
+
+<div class="card-r" style="padding:24px; max-width:600px;">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom:16px;"></div>
+
+        <input type="hidden" asp-for="MemberId" />
+        <input type="hidden" asp-for="PlanId" />
+
+        <div style="margin-bottom:16px;">
+            <label class="form-label" style="font-weight:700;">Member</label>
+            <input type="text" class="form-control" value="@Model.Member?.Name" disabled />
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <label class="form-label" style="font-weight:700;">Plan</label>
+            <input type="text" class="form-control" value="@Model.Plan?.Name" disabled />
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <label asp-for="StartDate" class="form-label" style="font-weight:700;">Start Date</label>
+            <input asp-for="StartDate" type="date" class="form-control" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+
+        <div style="margin-bottom:24px;">
+            <label asp-for="EndDate" class="form-label" style="font-weight:700;">End Date</label>
+            <input asp-for="EndDate" type="date" class="form-control" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check-lg"></i> Save changes</button>
+            <a asp-action="Index" class="btn-r">Cancel</a>
+        </div>
+    </form>
+</div>
