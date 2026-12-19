@@ -11,7 +11,7 @@
     </div>
 </div>
 
-<form asp-action="Create" method="post" class="card-r form-card">
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card-r form-card">
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
 
     <div class="form-section">
@@ -45,6 +45,11 @@
                     <label><input type="radio" asp-for="Gender" value="Female" /><span><i class="bi bi-gender-female"></i> Female</span></label>
                 </div>
                 <span asp-validation-for="Gender" class="field-error"></span>
+            </div>
+            <div class="field full">
+                <label for="imageFile">Profile image</label>
+                <input type="file" name="imageFile" id="imageFile" class="input-r" accept=".jpg,.jpeg,.png,.webp" />
+                <span class="field-error">@Html.ValidationMessage("imageFile")</span>
             </div>
         </div>
     </div>

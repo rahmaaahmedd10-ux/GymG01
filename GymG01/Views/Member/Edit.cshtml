@@ -1,0 +1,51 @@
+﻿@model GymG01.Entities.Member
+
+<div class="card-r card-pad">
+    <h2>Edit Member</h2>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3" style="display:flex; align-items:center; gap:16px;">
+            <img class="avatar avatar-lg" src="@(string.IsNullOrEmpty(Model.ImageUrl) ? Url.Content("~/images/default-avatar.png") : Model.ImageUrl)" alt="@Model.Name" />
+            <div style="flex:1;">
+                <label for="imageFile" class="form-label">Change Profile Image</label>
+                <input type="file" name="imageFile" id="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                <span class="field-error">@Html.ValidationMessage("imageFile")</span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Phone" class="form-label"></label>
+            <input asp-for="Phone" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label"></label>
+            <input asp-for="Gender" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DateOfBirth" class="form-label"></label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn-r btn-primary-r">Save Changes</button>
+        <a asp-action="Index" class="btn-r btn-outline-r">Cancel</a>
+    </form>
+</div>

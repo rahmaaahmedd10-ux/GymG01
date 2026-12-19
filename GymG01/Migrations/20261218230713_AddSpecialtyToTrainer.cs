@@ -10,16 +10,16 @@ namespace GymG01.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "specailty",
-                table: "Trainers");
+           // migrationBuilder.DropColumn(
+               // name: "specailty",
+               // table: "Trainers");
 
-            migrationBuilder.AddColumn<string>(
-                name: "Specialty",
-                table: "Trainers",
-                type: "nvarchar(max)",
-                nullable: false,
-                defaultValue: "");
+            //migrationBuilder.AddColumn<string>(
+                //name: "Specialty",
+                //table: "Trainers",
+                //type: "nvarchar(max)",
+                //nullable: false,
+                //defaultValue: "");
         }
 
         /// <inheritdoc />

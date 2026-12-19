@@ -6,5 +6,7 @@
 
         public string? Photo { get; set; }
         public ICollection<MemberShips> MemberSubScription { get; set; } = default!;
+
+        public string? ImageUrl { get; set; }
     }
 }
